@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secret For You ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:linear-gradient(to bottom,#ffd1dc,#fff0f5);
+    font-family:Arial,sans-serif;
+}
+
+#game{
+    position:relative;
+    width:100vw;
+    height:100vh;
+}
+
+#player{
+    position:absolute;
+    width:50px;
+    height:50px;
+    background:#ff4f9a;
+    border-radius:50%;
+    bottom:20px;
+    left:50px;
+}
+
+.obstacle{
+    position:absolute;
+    width:40px;
+    height:60px;
+    background:#ff8fab;
+    bottom:20px;
+}
+
+#finish{
+    position:absolute;
+    width:20px;
+    height:150px;
+    background:white;
+    right:100px;
+    bottom:20px;
+}
+
+#message{
+    display:none;
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,0.95);
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+h1{
+    color:#ff4f9a;
+    font-size:4rem;
+}
+
+p{
+    font-size:1.5rem;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+    <div id="player"></div>
+
+    <div class="obstacle" style="left:400px;"></div>
+    <div class="obstacle" style="left:800px;"></div>
+    <div class="obstacle" style="left:1200px;"></div>
+
+    <div id="finish"></div>
+
+    <div id="message">
+        <h1>I LOVE YOU ❤️</h1>
+        <p>You ran all this way just to find my secret.</p>
+        <p>You're my favorite person in the whole world 🌸</p>
+    </div>
+</div>
+
+<script>
+const player = document.getElementById("player");
+const finish = document.getElementById("finish");
+const message = document.getElementById("message");
+
+let x = 50;
+
+document.addEventListener("keydown", (e)=>{
+
+    if(e.key === "ArrowRight"){
+        x += 20;
+    }
+
+    if(e.key === "ArrowLeft"){
+        x -= 20;
+    }
+
+    player.style.left = x + "px";
+
+    if(x > window.innerWidth - 150){
+        message.style.display = "flex";
+    }
+});
+</script>
+
+</body>
+</html>
